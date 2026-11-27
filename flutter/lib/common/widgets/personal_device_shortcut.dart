@@ -43,7 +43,7 @@ class _PersonalDeviceShortcutState extends State<PersonalDeviceShortcut> {
         const SizedBox(width: 10),
         const Expanded(
           child: Text(
-            'Passerelle',
+            gumoAppName,
             style: TextStyle(
               color: PasserelleTheme.ink,
               fontFamily: 'Passerelle Serif',
