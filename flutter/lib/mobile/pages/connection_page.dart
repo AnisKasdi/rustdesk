@@ -93,21 +93,14 @@ class _ConnectionPageState extends State<ConnectionPage> {
             delegate: SliverChildListDelegate([
           if (!bind.isCustomClient() && !isIOS)
             Obx(() => _buildUpdateUI(stateGlobal.updateUrl.value)),
-          _buildRemoteIDTextField(),
           if (isAndroid)
-            const Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: PersonalDeviceShortcut(),
-            ),
-          if (widget.onOpenScreenSharing != null)
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
-                onPressed: widget.onOpenScreenSharing,
-                icon: const Icon(Icons.screen_share_outlined),
-                label: Text(translate('Share Screen')),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(2, 8, 6, 6),
+              child: PersonalDeviceShortcut(
+                onOpenScreenSharing: widget.onOpenScreenSharing,
               ),
             ),
+          _buildRemoteIDTextField(),
         ])),
         SliverFillRemaining(
           hasScrollBody: true,

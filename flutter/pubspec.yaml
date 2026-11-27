@@ -159,6 +159,10 @@ flutter:
     - assets/
 
   fonts:
+    - family: Passerelle Serif
+      fonts:
+        - asset: assets/passerelle-serif-italic.ttf
+          style: italic
     - family: GestureIcons
       fonts:
         - asset: assets/gestures.ttf

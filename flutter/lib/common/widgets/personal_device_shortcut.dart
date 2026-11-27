@@ -3,9 +3,12 @@ import 'package:flutter/material.dart';
 import '../../common.dart';
 import '../../models/platform_model.dart';
 import '../formatter/id_formatter.dart';
+import '../passerelle_theme.dart';
 
 class PersonalDeviceShortcut extends StatefulWidget {
-  const PersonalDeviceShortcut({super.key});
+  const PersonalDeviceShortcut({super.key, this.onOpenScreenSharing});
+
+  final VoidCallback? onOpenScreenSharing;
 
   @override
   State<PersonalDeviceShortcut> createState() => _PersonalDeviceShortcutState();
@@ -34,13 +37,42 @@ class _PersonalDeviceShortcutState extends State<PersonalDeviceShortcut> {
   @override
   Widget build(BuildContext context) {
     final label = isAndroid ? 'Contrôler mon PC' : 'Contrôler mon téléphone';
-    return Wrap(
-      spacing: 4,
+    final title = Row(
+      children: [
+        Image.asset('assets/passerelle-mark.webp', width: 40, height: 40),
+        const SizedBox(width: 10),
+        const Expanded(
+          child: Text(
+            'Passerelle',
+            style: TextStyle(
+              color: PasserelleTheme.ink,
+              fontFamily: 'Passerelle Serif',
+              fontSize: 28,
+              fontStyle: FontStyle.italic,
+              height: 1.05,
+            ),
+          ),
+        ),
+      ],
+    );
+    final controls = Wrap(
+      spacing: 6,
+      runSpacing: 4,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         ElevatedButton.icon(
-          icon: Icon(isAndroid ? Icons.computer : Icons.smartphone),
+          icon: Icon(isAndroid ? Icons.computer : Icons.smartphone, size: 18),
           label: Text(label),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: PasserelleTheme.gold,
+            foregroundColor: PasserelleTheme.background,
+            disabledForegroundColor: PasserelleTheme.muted,
+            disabledBackgroundColor: PasserelleTheme.line,
+            shadowColor: PasserelleTheme.rose,
+            elevation: 4,
+            shape: const RoundedRectangleBorder(),
+            minimumSize: const Size(0, 42),
+          ),
           onPressed: _editing
               ? null
               : _id.isEmpty
@@ -49,11 +81,59 @@ class _PersonalDeviceShortcutState extends State<PersonalDeviceShortcut> {
         ),
         if (_id.isNotEmpty)
           IconButton(
-            icon: const Icon(Icons.edit_outlined),
+            icon: const Icon(Icons.edit_outlined, color: PasserelleTheme.lilac),
             tooltip: 'Modifier l’appareil associé',
             onPressed: _editing ? null : _editDevice,
           ),
+        if (widget.onOpenScreenSharing != null)
+          TextButton.icon(
+            icon: const Icon(Icons.screen_share_outlined, size: 18),
+            label: Text(translate('Share Screen')),
+            onPressed: widget.onOpenScreenSharing,
+            style: TextButton.styleFrom(foregroundColor: PasserelleTheme.lilac),
+          ),
       ],
+    );
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: PasserelleTheme.panel,
+        border: Border.all(color: PasserelleTheme.line),
+        boxShadow: const [
+          BoxShadow(color: PasserelleTheme.shadow, offset: Offset(4, 4)),
+        ],
+      ),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final wide = constraints.maxWidth >= 420;
+          return Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (constraints.maxWidth >= 300)
+                  Row(
+                    children: [
+                      Expanded(child: title),
+                      const SizedBox(width: 8),
+                      Image.asset(
+                        'assets/passerelle-cabin.webp',
+                        width: wide ? 190 : constraints.maxWidth * .31,
+                        height: wide ? 86 : 54,
+                        fit: BoxFit.cover,
+                        excludeFromSemantics: true,
+                      ),
+                    ],
+                  )
+                else
+                  title,
+                const SizedBox(height: 8),
+                controls,
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }

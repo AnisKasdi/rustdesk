@@ -28,9 +28,9 @@
 
     <application
         android:name=".MainApplication"
-        android:icon="@mipmap/ic_launcher"
-        android:label="RustDesk"
-        android:roundIcon="@mipmap/ic_launcher"
+        android:icon="@drawable/passerelle_icon"
+        android:label="Passerelle"
+        android:roundIcon="@drawable/passerelle_icon"
         android:supportsRtl="true">
 
         <receiver

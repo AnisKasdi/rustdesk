@@ -310,16 +310,19 @@ class _ConnectionPageState extends State<ConnectionPage>
         Expanded(
             child: Column(
           children: [
+            if (isDesktop)
+              const Padding(
+                padding: EdgeInsets.fromLTRB(0, 12, 16, 0),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: PersonalDeviceShortcut(),
+                ),
+              ),
             Row(
               children: [
                 Flexible(child: _buildRemoteIDTextField(context)),
               ],
             ).marginOnly(top: 22),
-            if (isDesktop)
-              const Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: PersonalDeviceShortcut(),
-              ),
             SizedBox(height: 12),
             Divider().paddingOnly(right: 12),
             Expanded(child: PeerTabPage()),
