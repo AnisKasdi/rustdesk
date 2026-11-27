@@ -39,7 +39,7 @@ class _PersonalDeviceShortcutState extends State<PersonalDeviceShortcut> {
     final label = isAndroid ? 'Contrôler mon PC' : 'Contrôler mon téléphone';
     final title = Row(
       children: [
-        Image.asset('assets/passerelle-mark.webp', width: 40, height: 40),
+        Image.asset('assets/gumo-connect-icon.webp', width: 40, height: 40),
         const SizedBox(width: 10),
         const Expanded(
           child: Text(
@@ -47,7 +47,7 @@ class _PersonalDeviceShortcutState extends State<PersonalDeviceShortcut> {
             style: TextStyle(
               color: PasserelleTheme.ink,
               fontFamily: 'Passerelle Serif',
-              fontSize: 28,
+              fontSize: 26,
               fontStyle: FontStyle.italic,
               height: 1.05,
             ),
@@ -68,7 +68,7 @@ class _PersonalDeviceShortcutState extends State<PersonalDeviceShortcut> {
             foregroundColor: PasserelleTheme.background,
             disabledForegroundColor: PasserelleTheme.muted,
             disabledBackgroundColor: PasserelleTheme.line,
-            shadowColor: PasserelleTheme.rose,
+            shadowColor: PasserelleTheme.red,
             elevation: 4,
             shape: const RoundedRectangleBorder(),
             minimumSize: const Size(0, 42),
@@ -81,7 +81,7 @@ class _PersonalDeviceShortcutState extends State<PersonalDeviceShortcut> {
         ),
         if (_id.isNotEmpty)
           IconButton(
-            icon: const Icon(Icons.edit_outlined, color: PasserelleTheme.lilac),
+            icon: const Icon(Icons.edit_outlined, color: PasserelleTheme.sea),
             tooltip: 'Modifier l’appareil associé',
             onPressed: _editing ? null : _editDevice,
           ),
@@ -90,7 +90,7 @@ class _PersonalDeviceShortcutState extends State<PersonalDeviceShortcut> {
             icon: const Icon(Icons.screen_share_outlined, size: 18),
             label: Text(translate('Share Screen')),
             onPressed: widget.onOpenScreenSharing,
-            style: TextButton.styleFrom(foregroundColor: PasserelleTheme.lilac),
+            style: TextButton.styleFrom(foregroundColor: PasserelleTheme.sea),
           ),
       ],
     );
@@ -104,33 +104,37 @@ class _PersonalDeviceShortcutState extends State<PersonalDeviceShortcut> {
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final wide = constraints.maxWidth >= 420;
-          return Padding(
+          final wide = !isAndroid && constraints.maxWidth >= 395;
+          final art = Image.asset(
+            'assets/gumo-connect-islands.webp',
+            fit: BoxFit.cover,
+            excludeFromSemantics: true,
+          );
+          final details = Padding(
             padding: const EdgeInsets.all(12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
-              children: [
-                if (constraints.maxWidth >= 300)
-                  Row(
-                    children: [
-                      Expanded(child: title),
-                      const SizedBox(width: 8),
-                      Image.asset(
-                        'assets/passerelle-cabin.webp',
-                        width: wide ? 190 : constraints.maxWidth * .31,
-                        height: wide ? 86 : 54,
-                        fit: BoxFit.cover,
-                        excludeFromSemantics: true,
-                      ),
-                    ],
-                  )
-                else
-                  title,
-                const SizedBox(height: 8),
-                controls,
-              ],
+              children: [title, const SizedBox(height: 8), controls],
             ),
+          );
+          if (wide) {
+            final imageWidth =
+                (constraints.maxWidth * .40).clamp(152.0, 260.0).toDouble();
+            return Row(
+              children: [
+                Expanded(child: details),
+                SizedBox(width: imageWidth, height: imageWidth / 2, child: art),
+              ],
+            );
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AspectRatio(aspectRatio: 2, child: art),
+              details,
+            ],
           );
         },
       ),

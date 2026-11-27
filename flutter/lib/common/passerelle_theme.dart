@@ -4,24 +4,24 @@ class PasserelleTheme {
   PasserelleTheme._();
 
   static const ink = Color(0xFFFFF3E4);
-  static const muted = Color(0xFFD9C7DC);
-  static const background = Color(0xFF15111F);
-  static const panel = Color(0xFF20192D);
-  static const line = Color(0xFF554366);
+  static const muted = Color(0xFFD5E4EC);
+  static const background = Color(0xFF131E2D);
+  static const panel = Color(0xFF1D3045);
+  static const line = Color(0xFF576D82);
   static const gold = Color(0xFFFFCF80);
-  static const lilac = Color(0xFFDAC1FF);
-  static const rose = Color(0xFF9D5274);
-  static const shadow = Color(0xFF0D0A13);
+  static const sea = Color(0xFFBCE4FC);
+  static const red = Color(0xFF9D4635);
+  static const shadow = Color(0xFF0B121E);
 
   static ThemeData apply(ThemeData base) {
     final dark = base.brightness == Brightness.dark;
-    final canvas = dark ? background : const Color(0xFFFAF4F8);
-    final surface = dark ? panel : const Color(0xFFF2E8F4);
+    final canvas = dark ? background : const Color(0xFFFFF7E6);
+    final surface = dark ? panel : const Color(0xFFF5E7CD);
     final text = dark ? ink : background;
-    final secondary = dark ? muted : const Color(0xFF635068);
-    final accent = dark ? gold : const Color(0xFF6E3C58);
+    final secondary = dark ? muted : const Color(0xFF514B40);
+    final accent = dark ? gold : const Color(0xFF963928);
     final foreground = dark ? background : Colors.white;
-    final edge = dark ? line : const Color(0xFFBFA9C6);
+    final edge = dark ? line : const Color(0xFFC0AA84);
 
     return base.copyWith(
       scaffoldBackgroundColor: canvas,
@@ -33,7 +33,7 @@ class PasserelleTheme {
       colorScheme: base.colorScheme.copyWith(
         primary: accent,
         onPrimary: foreground,
-        secondary: dark ? lilac : const Color(0xFF624579),
+        secondary: dark ? sea : const Color(0xFF2F627C),
         onSecondary: foreground,
         surface: surface,
         onSurface: text,
