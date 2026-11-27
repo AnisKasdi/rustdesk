@@ -12,6 +12,7 @@ import 'package:flutter_hbb/models/peer_model.dart';
 
 import '../../common.dart';
 import '../../common/widgets/peer_tab_page.dart';
+import '../../common/widgets/personal_device_shortcut.dart';
 import '../../common/widgets/autocomplete.dart';
 import '../../consts.dart';
 import '../../models/model.dart';
@@ -20,7 +21,13 @@ import 'home_page.dart';
 
 /// Connection page for connecting to a remote peer.
 class ConnectionPage extends StatefulWidget implements PageShape {
-  ConnectionPage({Key? key, required this.appBarActions}) : super(key: key);
+  ConnectionPage({
+    Key? key,
+    required this.appBarActions,
+    this.onOpenScreenSharing,
+  }) : super(key: key);
+
+  final VoidCallback? onOpenScreenSharing;
 
   @override
   final icon = const Icon(Icons.connected_tv);
@@ -87,6 +94,20 @@ class _ConnectionPageState extends State<ConnectionPage> {
           if (!bind.isCustomClient() && !isIOS)
             Obx(() => _buildUpdateUI(stateGlobal.updateUrl.value)),
           _buildRemoteIDTextField(),
+          if (isAndroid)
+            const Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: PersonalDeviceShortcut(),
+            ),
+          if (widget.onOpenScreenSharing != null)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: widget.onOpenScreenSharing,
+                icon: const Icon(Icons.screen_share_outlined),
+                label: Text(translate('Share Screen')),
+              ),
+            ),
         ])),
         SliverFillRemaining(
           hasScrollBody: true,

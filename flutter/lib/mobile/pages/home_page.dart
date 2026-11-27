@@ -50,6 +50,8 @@ class HomePageState extends State<HomePage> {
     if (!bind.isIncomingOnly()) {
       _pages.add(ConnectionPage(
         appBarActions: [],
+        onOpenScreenSharing:
+            isAndroid && !bind.isOutgoingOnly() ? _openScreenSharing : null,
       ));
     }
     if (isAndroid && !bind.isOutgoingOnly()) {
@@ -57,6 +59,11 @@ class HomePageState extends State<HomePage> {
       _pages.addAll([ChatPage(type: ChatPageType.mobileMain), ServerPage()]);
     }
     _pages.add(SettingsPage());
+  }
+
+  void _openScreenSharing() {
+    final index = _pages.indexWhere((page) => page is ServerPage);
+    if (index >= 0) setState(() => _selectedIndex = index);
   }
 
   @override
